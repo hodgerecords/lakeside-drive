@@ -189,12 +189,11 @@ let others=Array(N).fill(0), mine=Array(N).fill(0), pend=Array(N).fill(0), writi
 const total=i=>others[i]+mine[i]+pend[i];
 try{if(!window.claude)mine=mine.map((_,i)=>+(JSON.parse(localStorage.getItem('lsd-plays')||'[]')[i]||0))}catch{}
 /* shared public total, kept by a small Google Apps Script (see counter/Code.gs); empty = count on this device only */
-const COUNTER='';
+const COUNTER='https://script.google.com/macros/s/AKfycbzdXoMOp4BpfQOIkiKb5uVS87lwMF9WHOn4nxaz3HGomPTb-ATAUYy-Q90mxwxQ3yTD/exec';
 let sending=false;
 const readQ=()=>{try{return JSON.parse(localStorage.getItem('lsd-queue'))}catch{return null}};
 let queue=readQ();
-if(!queue){queue=Array(8).fill(0);
-  if(COUNTER)try{JSON.parse(localStorage.getItem('lsd-plays')||'[]').slice(0,8).forEach((v,i)=>queue[i]=+v||0)}catch{}}   // plays this browser already had
+if(!queue)queue=Array(8).fill(0);
 const saveQ=()=>{try{localStorage.setItem('lsd-queue',JSON.stringify(queue))}catch{}};
 async function sync8(){
   if(!COUNTER||sending)return;
